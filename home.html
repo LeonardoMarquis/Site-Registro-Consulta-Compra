@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="home.css" type="text/css">
+    <title>Consulta de Produto</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Registro de Produto</h1>
+        <p>Informe o nome ou detalhes do produto que deseja Registrar:</p>
+
+        <input type="number" id="idprod" placeholder="Id">
+        <br>
+        <input type="text" id="nomprod" placeholder="Nome">
+        <br>
+        <input type="number" id="precoprod" placeholder="Preço">
+        <br>
+        <input type="number" id="quantprod" placeholder="Quantidade">
+        <br>
+        <button onclick="RegistrarProduto()">Registrar</button>
+        <p id="resultado"></p>
+
+
+        <h1>Consultar todos os Produtos</h1>
+        <p>Consulte:</p>
+        <button onclick="Consultall()">Consultar</button>
+        <p id="resultado2"></p>
+        <p>====================================================================================</p>
+        <br>
+
+
+    
+        <h2>Carrinho</h2>
+        <p>Adicione produtos ao seu carrinho:</p>
+        <input type="number" id="identrando" placeholder="Id do Produto">
+        <input type="number" id="quantentrando" placeholder="Quantidade">
+        <button onclick="Addnocarr()">Adicionar</button>
+        <p id="resultado3"></p>
+        <br>
+
+        <div class="clock">
+            <div class="time"></div>
+        </div>
+
+        
+        <br><br><br><br><br><br><br>
+        <br>
+    </div>
+
+    
+    <script src="codi.js"></script>
+</body>
+</html>

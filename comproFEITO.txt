@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Produto</title>
+    <script src="codi.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: top;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .container {
+            text-align: center;
+            background: #fff;
+            padding-left:30px;
+            padding-right:30px;
+            padding-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registro de Produto</h1>
+        <p>Informe o nome ou detalhes do produto que deseja Registrar:</p>
+
+        <input type="number" id="idprod" placeholder="Id">
+        <br>
+        <input type="text" id="nomprod" placeholder="Nome">
+        <br>
+        <input type="number" id="precoprod" placeholder="Preço">
+        <br>
+        <input type="number" id="quantprod" placeholder="Quantidade">
+        <br>
+        <button onclick="RegistrarProduto()">Registrar</button>
+        <p id="resultado"></p>
+
+
+        <h1>Consultar todos os Produtos</h1>
+        <p>Consulte:</p>
+        <button onclick="Consultall()">Consultar</button>
+        <p id="resultado2"></p>
+        <p>====================================================================================</p>
+        <br>
+
+
+    
+        <h2>Carrinho</h2>
+        <p>Adicione produtos ao seu carrinho:</p>
+        <input type="number" id="identrando" placeholder="Id do Produto">
+        <input type="number" id="quantentrando" placeholder="Quantidade">
+        <button onclick="Addnocarr()">Adicionar</button>
+        <p id="resultado3"></p>
+        <br>
+
+
+
+
+
+        <br><br><br><br><br><br><br>
+        <br>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let produto={}
+
+
+let total = 0
+
+let carr = []
+
+function RegistrarProduto() {
+    const idprod = document.getElementById('idprod').value
+    const nomprod = document.getElementById('nomprod').value
+    const precoprod = document.getElementById('precoprod').value
+    const quantprod = document.getElementById('quantprod').value
+
+
+
+
+    produto[idprod]={
+        nomprod, precoprod, quantprod
+    }
+
+
+    const resultado = document.getElementById('resultado')
+
+    if (produto[idprod]) {
+    resultado.textContent = JSON.stringify(produto[idprod])
+    }
+    else {
+    resultado.textContent = 'Por favor, digite um produto para consultar.'
+    }
+
+}
+
+
+
+
+function Consultall() {
+    const resultado2 = document.getElementById('resultado2')
+
+    if (Object.keys(produto).length === 0) {
+        resultado2.textContent = 'Nenhum produto foi registrado'
+        return
+    }
+
+    
+    const listaProdutos = Object.entries(produto);  // fazer o objeto virar uma lista com pares chave||valor
+
+                                    // Ordenar a lista pelo nome
+    listaProdutos.sort((a, b) => {
+        const nomeA = a[1].nomprod.toLowerCase()
+        const nomeB = b[1].nomprod.toLowerCase()
+        return nomeA.localeCompare(nomeB)                  // Ordenar em alfabetica
+    })
+
+
+
+
+    let conteudo = ''
+    listaProdutos.forEach(([id, detalhes]) => {
+        conteudo += `ID: ${id}  Nome: ${detalhes.nomprod}  Preço: R$${detalhes.precoprod}  Quantidade: ${detalhes.quantprod}<br>`;
+    })
+
+
+    resultado2.innerHTML = conteudo
+}
+
+
+
+
+function Addnocarr(){
+
+    const resultado3 = document.getElementById('resultado3')
+
+    const idprodutoadding = document.getElementById('identrando').value
+    const quantadding = document.getElementById('quantentrando').value
+
+
+    const nome = produto[idprodutoadding].nomprod
+    const preco = produto[idprodutoadding].precoprod
+
+    total = total + quantadding * preco
+
+
+
+    carr.push(nome)
+
+    resultado3.innerHTML = `Carrinho: ${carr.join(', ')}<br> Total: ${total.toFixed(2)}`
+}
